@@ -41,7 +41,10 @@ const server = http.createServer(async (req, res) => {
       const name = url.pathname.slice(5).replace(/[^a-z0-9_-]/gi, "");
       if (!name) throw new Error("No API route");
       const modulePath = join(ROOT, "api", `${name}.js`);
-      delete require.cache[require.resolve(modulePath)];
+      const apiRoot = join(ROOT, "api");
+      for (const key of Object.keys(require.cache)) {
+        if (key.startsWith(apiRoot)) delete require.cache[key];
+      }
       const handler = require(modulePath);
       decorate(req, res, url);
       await handler(req, res);

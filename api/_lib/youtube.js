@@ -80,6 +80,10 @@ async function fetchInfo(id) {
       signal: AbortSignal.timeout(6000),
     });
 
+    if (response.status === 400 || response.status === 404) {
+      return { id, unavailable: true, status: response.status };
+    }
+
     if (!response.ok) return fallbackInfo(id);
 
     const data = await response.json();

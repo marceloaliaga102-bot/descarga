@@ -55,6 +55,7 @@
     format: "mp3",
     selected: { mp3: "320", mp4: "720" },
     info: null,
+    unavailable: false,
     infoRequest: 0,
     infoAbort: null,
     infoTimer: null,
@@ -178,7 +179,7 @@
 
     els.format.dataset.active = format;
     els.ctaLabel.textContent = ctaText();
-    updateQuality(true);
+    updateQuality();
     resetNotice();
   }
 
@@ -217,15 +218,29 @@
         signal: controller.signal,
         headers: { accept: "application/json" },
       });
+      if (response.status === 404) {
+        if (ticket !== state.infoRequest || state.id !== id) return;
+        state.info = null;
+        state.unavailable = true;
+        renderPreview(null);
+        setNote(
+          "No encontramos este video. Comprueba que sea público o esté disponible.",
+          "error"
+        );
+        return;
+      }
+
       if (!response.ok) throw new Error(`info ${response.status}`);
       const data = await response.json();
       if (ticket !== state.infoRequest || state.id !== id) return;
       state.info = data;
+      state.unavailable = false;
       renderPreview(data);
       if (els.fieldNote.textContent === "Buscando el video…") setNote("");
     } catch (error) {
       if (controller.signal.aborted || ticket !== state.infoRequest || state.id !== id) return;
       state.info = null;
+      state.unavailable = false;
       renderPreview({
         title: "Video de YouTube",
         author: "YouTube",
@@ -244,6 +259,7 @@
       if (state.infoAbort) state.infoAbort.abort();
       state.infoRequest += 1;
       state.id = null;
+      state.unavailable = false;
       clearPreview();
       clearFieldError();
       resetNotice();
@@ -258,6 +274,7 @@
       window.clearTimeout(state.infoTimer);
       if (state.infoAbort) state.infoAbort.abort();
       state.infoRequest += 1;
+      state.unavailable = false;
       clearPreview();
       resetNotice();
       setNote("Buscando el video…");
@@ -367,6 +384,12 @@
       return;
     }
 
+    if (state.unavailable) {
+      setFieldError("No encontramos este video. Comprueba el enlace o usa otro video.");
+      els.url.focus();
+      return;
+    }
+
     if (!state.info) loadInfo(parsed.id);
 
     const quality = state.selected[state.format];
@@ -411,6 +434,7 @@
     els.clear.addEventListener("click", () => {
       els.url.value = "";
       state.id = null;
+      state.unavailable = false;
       clearPreview();
       clearFieldError();
       resetNotice();
@@ -427,7 +451,7 @@
         const value = button.dataset.value;
         if (!value) return;
         state.selected[state.format] = value;
-        updateQuality(true);
+        updateQuality();
         resetNotice();
       });
     });

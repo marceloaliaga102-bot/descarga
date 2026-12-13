@@ -12,15 +12,140 @@ const ALLOWED = {
   mp4: new Set(["360", "720", "1080"]),
 };
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function errorPage(message) {
+  return `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090c" />
+    <title>No pudimos preparar tu archivo — Descarga</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(900px 500px at 12% -12%, rgba(216, 255, 102, 0.12), transparent 62%),
+          #08090c;
+        color: #f3f4ee;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        width: min(520px, 100%);
+        padding: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 26px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+        box-shadow: 0 46px 90px -46px rgba(0, 0, 0, 0.95);
+      }
+      .brand { display: flex; align-items: center; gap: 11px; }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #d8ff66;
+        color: #090a06;
+        box-shadow: 0 12px 30px -14px rgba(216, 255, 102, 0.8);
+      }
+      .mark svg { width: 22px; height: 22px; }
+      .name { font-size: 22px; font-weight: 800; letter-spacing: -0.055em; }
+      .name span { color: #d8ff66; }
+      .kicker {
+        margin: 35px 0 10px;
+        color: #d8ff66;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+      .message {
+        margin: 14px 0 0;
+        color: #9a9d94;
+        font-size: 14px;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 30px;
+        padding: 13px 20px;
+        border-radius: 12px;
+        background: #d8ff66;
+        color: #090a06;
+        font-size: 12.5px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .back:hover { background: #e5ff94; transform: translateY(-1px); }
+      @media (max-width: 520px) {
+        main { padding: 28px; }
+        h1 { font-size: 27px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="name">descarga<span>.</span></span>
+      </div>
+      <p class="kicker">Algo no salió bien</p>
+      <h1>No pudimos preparar tu archivo.</h1>
+      <p class="message">${escapeHtml(message)}</p>
+      <a class="back" href="/">Volver a Descarga</a>
+    </main>
+  </body>
+</html>`;
+}
+
+function sendError(req, res, status, code, message) {
+  if (String(req.headers.accept || "").includes("text/html")) {
+    res.statusCode = status;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.end(errorPage(message));
+    return;
+  }
+
+  return res.status(status).json({ error: code, message });
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
 
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
-    return res.status(405).json({
-      error: "method_not_allowed",
-      message: "Usa GET para descargar un archivo.",
-    });
+    return sendError(req, res, 405, "method_not_allowed", "Usa GET para descargar un archivo.");
   }
 
   const id = parseVideoId(req.query.id);
@@ -28,13 +153,26 @@ module.exports = async function handler(req, res) {
   const quality = String(req.query.quality || (format === "mp3" ? "320" : "720"));
 
   if (!id || !ALLOWED[format] || !ALLOWED[format].has(quality)) {
-    return res.status(400).json({
-      error: "invalid_request",
-      message: "El enlace, el formato o la calidad no son válidos.",
-    });
+    return sendError(
+      req,
+      res,
+      400,
+      "invalid_request",
+      "El enlace, el formato o la calidad no son válidos."
+    );
   }
 
-  const infoPromise = fetchInfo(id).catch(() => null);
+  let info = await fetchInfo(id).catch(() => null);
+
+  if (info && info.unavailable) {
+    return sendError(
+      req,
+      res,
+      404,
+      "video_unavailable",
+      "No encontramos este video. Comprueba que sea público o esté disponible."
+    );
+  }
 
   const upstreamUrl =
     format === "mp3"
@@ -58,10 +196,13 @@ module.exports = async function handler(req, res) {
     });
   } catch {
     clearTimeout(headerTimeout);
-    return res.status(504).json({
-      error: "upstream_timeout",
-      message: "El conversor tardó demasiado. Inténtalo de nuevo.",
-    });
+    return sendError(
+      req,
+      res,
+      504,
+      "upstream_timeout",
+      "El conversor tardó demasiado. Inténtalo de nuevo en unos minutos."
+    );
   }
 
   clearTimeout(headerTimeout);
@@ -74,22 +215,21 @@ module.exports = async function handler(req, res) {
       contentType === "application/octet-stream");
 
   if (!isMedia) {
-    let detail = "";
     try {
-      detail = (await upstream.text()).slice(0, 240);
+      await upstream.body?.cancel();
     } catch {
-      detail = "";
+      // The upstream response is already closed.
     }
 
-    return res.status(502).json({
-      error: "conversion_failed",
-      message:
-        "No pudimos preparar este video. Comprueba que sea público e inténtalo otra vez.",
-      detail: detail || null,
-    });
+    return sendError(
+      req,
+      res,
+      502,
+      "conversion_failed",
+      "No pudimos preparar este video. Comprueba que sea público e inténtalo otra vez."
+    );
   }
 
-  const info = await infoPromise;
   const ext = format;
   const prettyName = `Descarga - ${safeFilename(info && info.title)}.${ext}`;
   const asciiName = `descarga-${id}.${ext}`;

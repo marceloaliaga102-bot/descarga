@@ -25,6 +25,14 @@ module.exports = async function handler(req, res) {
 
   const info = await fetchInfo(id);
 
+  if (info.unavailable) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(404).json({
+      error: "video_unavailable",
+      message: "No encontramos este video. Comprueba que sea público o esté disponible.",
+    });
+  }
+
   res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
   return res.status(200).json(info);
 };
