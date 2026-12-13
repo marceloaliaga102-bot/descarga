@@ -179,54 +179,70 @@ module.exports = async function handler(req, res) {
       ? `${XCASPER}/api/download/${encodeURIComponent(id)}?format=mp3&bitrate=${quality}`
       : `${XCASPER}/api/download/${encodeURIComponent(id)}?format=mp4&quality=${quality}`;
 
-  const controller = new AbortController();
-  const headerTimeout = setTimeout(() => controller.abort(), 240000);
+  let upstream = null;
+  let contentType = "";
+  let isMedia = false;
 
-  let upstream;
-  try {
-    upstream = await fetch(upstreamUrl, {
-      redirect: "follow",
-      headers: {
-        accept: "audio/*,video/*,application/octet-stream,*/*",
-        "accept-language": "es-ES,es;q=0.9,en;q=0.8",
-        referer: `${XCASPER}/`,
-        "user-agent": USER_AGENT,
-      },
-      signal: controller.signal,
-    });
-  } catch {
-    clearTimeout(headerTimeout);
-    return sendError(
-      req,
-      res,
-      504,
-      "upstream_timeout",
-      "El conversor tardó demasiado. Inténtalo de nuevo en unos minutos."
-    );
+  // One retry absorbs transient converter failures without exceeding the
+  // 300 s function limit (210 s + 70 s across both header waits).
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const controller = new AbortController();
+    const headerTimeout = setTimeout(() => controller.abort(), attempt === 0 ? 210000 : 70000);
+
+    try {
+      const response = await fetch(upstreamUrl, {
+        redirect: "follow",
+        headers: {
+          accept: "audio/*,video/*,application/octet-stream,*/*",
+          "accept-language": "es-ES,es;q=0.9,en;q=0.8",
+          referer: `${XCASPER}/`,
+          "user-agent": USER_AGENT,
+        },
+        signal: controller.signal,
+      });
+      clearTimeout(headerTimeout);
+
+      const type = response.headers.get("content-type") || "";
+      const media =
+        response.ok &&
+        (type.startsWith("audio/") ||
+          type.startsWith("video/") ||
+          type === "application/octet-stream");
+
+      if (media) {
+        upstream = response;
+        contentType = type;
+        isMedia = true;
+        break;
+      }
+
+      try {
+        await response.body?.cancel();
+      } catch {
+        // The upstream response is already closed.
+      }
+    } catch {
+      clearTimeout(headerTimeout);
+
+      if (attempt === 1) {
+        return sendError(
+          req,
+          res,
+          504,
+          "upstream_timeout",
+          "El conversor tardó demasiado. Inténtalo de nuevo en unos minutos."
+        );
+      }
+    }
   }
 
-  clearTimeout(headerTimeout);
-
-  const contentType = upstream.headers.get("content-type") || "";
-  const isMedia =
-    upstream.ok &&
-    (contentType.startsWith("audio/") ||
-      contentType.startsWith("video/") ||
-      contentType === "application/octet-stream");
-
-  if (!isMedia) {
-    try {
-      await upstream.body?.cancel();
-    } catch {
-      // The upstream response is already closed.
-    }
-
+  if (!isMedia || !upstream) {
     return sendError(
       req,
       res,
       502,
       "conversion_failed",
-      "No pudimos preparar este video. Comprueba que sea público e inténtalo otra vez."
+      "No pudimos preparar este video con el conversor. Prueba otra calidad o inténtalo de nuevo en unos minutos."
     );
   }
 
