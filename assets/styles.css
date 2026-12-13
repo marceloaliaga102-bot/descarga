@@ -1,5 +1,5 @@
 /* =========================================================
-   Descarga — visual system
+   DescargAV — visual system
    ========================================================= */
 
 :root {
@@ -310,7 +310,7 @@ ul {
   line-height: 1;
 }
 
-.brand__dot {
+.brand__accent {
   color: var(--accent);
 }
 

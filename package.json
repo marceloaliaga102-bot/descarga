@@ -1,8 +1,8 @@
 {
-  "name": "descarga",
+  "name": "descargav",
   "version": "1.0.0",
   "private": true,
-  "description": "Descarga videos de YouTube en MP3 o MP4.",
+  "description": "DescargAV: descarga videos de YouTube en MP3 o MP4.",
   "engines": {
     "node": "22.x"
   }

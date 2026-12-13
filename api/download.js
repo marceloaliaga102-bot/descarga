@@ -27,7 +27,7 @@ function errorPage(message) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#08090c" />
-    <title>No pudimos preparar tu archivo — Descarga</title>
+    <title>No pudimos preparar tu archivo — DescargAV</title>
     <style>
       :root { color-scheme: dark; }
       * { box-sizing: border-box; }
@@ -116,12 +116,12 @@ function errorPage(message) {
             <path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
-        <span class="name">descarga<span>.</span></span>
+        <span class="name">Descarg<span>AV</span></span>
       </div>
       <p class="kicker">Algo no salió bien</p>
       <h1>No pudimos preparar tu archivo.</h1>
       <p class="message">${escapeHtml(message)}</p>
-      <a class="back" href="/">Volver a Descarga</a>
+      <a class="back" href="/">Volver a DescargAV</a>
     </main>
   </body>
 </html>`;
@@ -231,8 +231,8 @@ module.exports = async function handler(req, res) {
   }
 
   const ext = format;
-  const prettyName = `Descarga - ${safeFilename(info && info.title)}.${ext}`;
-  const asciiName = `descarga-${id}.${ext}`;
+  const prettyName = `DescargAV - ${safeFilename(info && info.title)}.${ext}`;
+  const asciiName = `descargav-${id}.${ext}`;
   const mime = contentType.split(";")[0].trim() || (format === "mp3" ? "audio/mpeg" : "video/mp4");
 
   res.statusCode = 200;
