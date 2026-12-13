@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Descarga — YouTube a MP3 y MP4</title>
+    <meta
+      name="description"
+      content="Pega el enlace de un video de YouTube y descárgalo en MP3 o MP4. Rápido, limpio y sin instalar nada."
+    />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="canonical" href="https://descarga-eta.vercel.app/" />
+    <meta property="og:title" content="Descarga — YouTube a MP3 y MP4" />
+    <meta
+      property="og:description"
+      content="Guarda lo que te mueve. Pega un enlace de YouTube y llévatelo en MP3 o MP4."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Descarga" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://descarga-eta.vercel.app/" />
+    <meta property="og:image" content="https://descarga-eta.vercel.app/assets/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Descarga — Guarda lo que te mueve" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Descarga — YouTube a MP3 y MP4" />
+    <meta
+      name="twitter:description"
+      content="Guarda lo que te mueve. Pega un enlace de YouTube y llévatelo en MP3 o MP4."
+    />
+    <meta name="twitter:image" content="https://descarga-eta.vercel.app/assets/og.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d8ff66'/%3E%3Cpath d='M32 15v24m0 0 10-10M32 39 22 29M18 46h28' fill='none' stroke='%2308090c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#herramienta">Saltar al descargador</a>
+
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient__glow ambient__glow--a"></span>
+      <span class="ambient__glow ambient__glow--b"></span>
+      <span class="ambient__glow ambient__glow--c"></span>
+      <span class="ambient__grid"></span>
+      <span class="ambient__grain"></span>
+    </div>
+
+    <header class="header" id="top">
+      <div class="shell header__inner">
+        <a class="brand" href="/" aria-label="Descarga, inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand__name">descarga<span class="brand__dot">.</span></span>
+        </a>
+
+        <nav class="header__nav" aria-label="Principal">
+          <a class="header__link" href="#como-funciona">Cómo funciona</a>
+          <span class="header__pill">
+            <span class="header__pulse" aria-hidden="true"></span>
+            MP3 · MP4
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Descargador de YouTube
+          </p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line"><span>Guarda lo que</span></span>
+            <span class="hero__line"><span><em>te mueve.</em></span></span>
+          </h1>
+
+          <p class="hero__lead">
+            Pega el enlace de un video y llévatelo en <strong>MP3</strong> o
+            <strong>MP4</strong>. Sin apps, sin cuentas, sin rodeos.
+          </p>
+
+          <ul class="hero__points">
+            <li>
+              <span class="hero__check" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path d="m2.5 6.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              Audio original
+            </li>
+            <li>
+              <span class="hero__check" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path d="m2.5 6.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              Hasta 1080p
+            </li>
+            <li>
+              <span class="hero__check" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path d="m2.5 6.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              Sin instalar nada
+            </li>
+          </ul>
+
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+              <div class="ticker__group">
+                <span>MP3 320 kbps</span><i></i>
+                <span>MP4 1080p</span><i></i>
+                <span>YouTube Shorts</span><i></i>
+                <span>YouTube Music</span><i></i>
+                <span>Audio original</span><i></i>
+                <span>Sin registro</span><i></i>
+              </div>
+              <div class="ticker__group">
+                <span>MP3 320 kbps</span><i></i>
+                <span>MP4 1080p</span><i></i>
+                <span>YouTube Shorts</span><i></i>
+                <span>YouTube Music</span><i></i>
+                <span>Audio original</span><i></i>
+                <span>Sin registro</span><i></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__tool" id="herramienta">
+          <div class="tool">
+            <div class="tool__head">
+              <div>
+                <p class="tool__step"><span>01</span> Enlace</p>
+                <h2 class="tool__title">Pega el enlace del video</h2>
+              </div>
+              <span class="tool__badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M21.58 7.19a2.76 2.76 0 0 0-1.94-1.95C17.93 4.77 12 4.77 12 4.77s-5.93 0-7.64.47A2.76 2.76 0 0 0 2.42 7.2 28.9 28.9 0 0 0 1.95 12a28.9 28.9 0 0 0 .47 4.81 2.76 2.76 0 0 0 1.94 1.95c1.71.47 7.64.47 7.64.47s5.93 0 7.64-.47a2.76 2.76 0 0 0 1.94-1.95A28.9 28.9 0 0 0 22.05 12a28.9 28.9 0 0 0-.47-4.81ZM10.02 15.27V8.73L15.55 12l-5.53 3.27Z"
+                  />
+                </svg>
+                YouTube
+              </span>
+            </div>
+
+            <form class="form" id="form" novalidate>
+              <div class="field" id="field">
+                <span class="field__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M10 13.5a4 4 0 0 0 5.66 0l2.12-2.12a4 4 0 1 0-5.66-5.66l-1.2 1.21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M14 10.5a4 4 0 0 0-5.66 0l-2.12 2.12a4 4 0 1 0 5.66 5.66l1.2-1.21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <label class="sr-only" for="url">Enlace del video de YouTube</label>
+                <input
+                  class="field__input"
+                  id="url"
+                  name="url"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="youtube.com/watch?v=..."
+                  aria-describedby="field-note"
+                />
+                <button class="field__paste" id="paste" type="button" aria-label="Pegar enlace del portapapeles">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="8" y="4" width="11" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M8 7H6.5A1.5 1.5 0 0 0 5 8.5v11A1.5 1.5 0 0 0 6.5 21h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                    <path d="M11 8.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                  <span id="paste-label">Pegar</span>
+                </button>
+              </div>
+              <p class="field-note" id="field-note" role="status" aria-live="polite"></p>
+
+              <div class="preview" id="preview" hidden>
+                <a
+                  class="preview__media"
+                  id="preview-media"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Abrir video en YouTube"
+                >
+                  <img id="preview-img" alt="" width="168" height="94" />
+                  <span class="preview__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8.5 6.2v11.6L18 12 8.5 6.2Z" />
+                    </svg>
+                  </span>
+                </a>
+                <div class="preview__meta">
+                  <p class="preview__kicker">Listo para descargar</p>
+                  <a class="preview__title" id="preview-title" href="#" target="_blank" rel="noopener">Video de YouTube</a>
+                  <p class="preview__author" id="preview-author">YouTube</p>
+                </div>
+                <button class="preview__clear" id="clear" type="button" aria-label="Quitar enlace">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="choice">
+                <div class="choice__head">
+                  <span class="choice__label">Formato</span>
+                </div>
+                <div class="segmented" id="format" role="radiogroup" aria-label="Formato de descarga">
+                  <span class="segmented__thumb" aria-hidden="true"></span>
+                  <button
+                    class="segmented__btn is-active"
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    data-format="mp3"
+                  >
+                    <span class="segmented__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 12h1.5M8 8.5v7M11.5 5.5v13M15 9v6M18.5 7v10M22 12h-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="segmented__text"><strong>MP3</strong><small>Solo audio</small></span>
+                  </button>
+                  <button
+                    class="segmented__btn"
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-format="mp4"
+                  >
+                    <span class="segmented__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                        <path d="m10 9 5 3-5 3V9Z" fill="currentColor" />
+                        <path d="M7.5 5.5 6 2.5M16.5 5.5 18 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="segmented__text"><strong>MP4</strong><small>Video + audio</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="choice">
+                <div class="choice__head">
+                  <span class="choice__label">Calidad</span>
+                  <span class="choice__value" id="quality-value">320 kbps · Alta</span>
+                </div>
+                <div class="quality" id="quality" role="radiogroup" aria-label="Calidad de descarga" data-format="mp3">
+                  <span class="quality__thumb" aria-hidden="true"></span>
+                  <button class="quality__btn" type="button" role="radio" aria-checked="false" data-value="128" data-hint="Ligera">128</button>
+                  <button class="quality__btn" type="button" role="radio" aria-checked="false" data-value="256" data-hint="Equilibrada">256</button>
+                  <button class="quality__btn is-active" type="button" role="radio" aria-checked="true" data-value="320" data-hint="Alta">320</button>
+                </div>
+              </div>
+
+              <button class="cta" id="cta" type="submit">
+                <span class="cta__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 19.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="cta__label" id="cta-label">Descargar MP3</span>
+                <span class="cta__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="cta__shine" aria-hidden="true"></span>
+              </button>
+
+              <p class="form__legal">Descarga solo contenido propio o con permiso para usarlo.</p>
+
+              <div class="notice" id="notice" hidden aria-live="polite">
+                <span class="notice__icon" aria-hidden="true">
+                  <span class="spinner"></span>
+                </span>
+                <div class="notice__body">
+                  <p class="notice__title" id="notice-title">Preparando tu archivo…</p>
+                  <p class="notice__sub" id="notice-sub">Esto puede tardar unos segundos.</p>
+                </div>
+                <a class="notice__link" id="notice-link" href="#" target="_blank" rel="noopener">
+                  Enlace manual
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M14 5h5v5M19 5l-8 8M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <p class="tool-foot">
+            <span class="tool-foot__dot" aria-hidden="true"></span>
+            Servicio en línea
+            <span class="tool-foot__sep" aria-hidden="true"></span>
+            Sin registro
+          </p>
+        </div>
+      </section>
+
+      <section class="steps" id="como-funciona" aria-labelledby="steps-title">
+        <div class="shell">
+          <div class="steps__head" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Así de simple</p>
+              <h2 class="steps__title" id="steps-title">Tres pasos.<br /><em>Cero fricción.</em></h2>
+            </div>
+            <p class="steps__lead">
+              De un enlace a tu biblioteca en menos de lo que dura un café. Sin cuentas, sin anuncios
+              y sin instalar nada.
+            </p>
+          </div>
+
+          <ol class="steps__grid">
+            <li class="step" style="--delay: 0ms" data-reveal>
+              <span class="step__num">01</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M10 13.5a4 4 0 0 0 5.66 0l2.12-2.12a4 4 0 1 0-5.66-5.66l-1.2 1.21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  <path d="M14 10.5a4 4 0 0 0-5.66 0l-2.12 2.12a4 4 0 1 0 5.66 5.66l1.2-1.21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3 class="step__title">Pega el enlace</h3>
+              <p class="step__text">
+                Copia la URL del video, un Short o YouTube Music. La reconocemos al instante.
+              </p>
+            </li>
+
+            <li class="step" style="--delay: 90ms" data-reveal>
+              <span class="step__num">02</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  <circle cx="18" cy="17" r="2.2" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </span>
+              <h3 class="step__title">Elige el formato</h3>
+              <p class="step__text">
+                Audio MP3 o video MP4. Ajusta la calidad justa para lo que necesitas.
+              </p>
+            </li>
+
+            <li class="step" style="--delay: 180ms" data-reveal>
+              <span class="step__num">03</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 19.5h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 class="step__title">Descarga y listo</h3>
+              <p class="step__text">
+                Preparamos tu archivo y lo enviamos directo a tu dispositivo. Así de simple.
+              </p>
+            </li>
+          </ol>
+
+          <div class="compat" data-reveal>
+            <span class="compat__label">Compatible con</span>
+            <ul class="compat__list">
+              <li>youtube.com</li>
+              <li>youtu.be</li>
+              <li>Shorts</li>
+              <li>YouTube Music</li>
+            </ul>
+            <span class="compat__line" aria-hidden="true"></span>
+            <span class="compat__note">Hecho para tu biblioteca personal.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <a class="brand brand--small" href="/" aria-label="Descarga, inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand__name">descarga<span class="brand__dot">.</span></span>
+        </a>
+        <p class="footer__note">
+          Descarga solo contenido que tengas derecho a usar. Respeta los derechos de autor y los
+          términos de YouTube.
+        </p>
+        <p class="footer__copy">© <span id="year">2026</span> Descarga</p>
+      </div>
+    </footer>
+
+    <iframe
+      name="descarga-frame"
+      id="descarga-frame"
+      class="download-frame"
+      title="Descarga en curso"
+      aria-hidden="true"
+      tabindex="-1"
+    ></iframe>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
