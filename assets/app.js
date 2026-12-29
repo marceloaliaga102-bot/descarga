@@ -340,10 +340,23 @@
     const cacheBuster = `${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
     const target = `${url}${cacheBuster}`;
 
-    try {
-      els.frame.src = target;
-    } catch {
-      window.location.href = target;
+    let handledByApp = false;
+    if (window.DescargAVApp && typeof window.DescargAVApp.download === "function") {
+      try {
+        const title = (state.info && state.info.title) || "video";
+        window.DescargAVApp.download(target, `DescargAV - ${title}.${state.format}`);
+        handledByApp = true;
+      } catch {
+        handledByApp = false;
+      }
+    }
+
+    if (!handledByApp) {
+      try {
+        els.frame.src = target;
+      } catch {
+        window.location.href = target;
+      }
     }
 
     state.downloadTimers.push(

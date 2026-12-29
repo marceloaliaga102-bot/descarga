@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#08090C</color>
+    <color name="accent">#D8FF66</color>
+    <color name="icon_bg">#D8FF66</color>
+</resources>

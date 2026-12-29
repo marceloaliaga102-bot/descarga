@@ -1,2 +1,9 @@
 .vercel
 .env*
+
+# Android build output and signing material
+android/build/
+android/dist/
+android/keystore/
+android/keystore.properties
+

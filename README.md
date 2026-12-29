@@ -20,7 +20,18 @@ El sitio es estático y se apoya en dos funciones de Vercel:
 | `GET /api/info?id=...` | Valida el ID de YouTube y obtiene metadatos con oEmbed. |
 | `GET /api/download?id=...&format=mp3\|mp4&quality=...` | Solicita la conversión al servicio XCASPER y transmite el archivo al navegador. |
 
-El flujo de descarga usa un iframe oculto para iniciar la descarga sin recargar la página, con un enlace manual de respaldo visible mientras el archivo se prepara.
+El flujo de descarga usa un iframe oculto para iniciar la descarga sin recargar la página, con un enlace manual de respaldo visible mientras el archivo se prepara. En la app de Android, la descarga se entrega al gestor nativo del sistema (`DownloadManager`).
+
+## App para Android (APK)
+
+- **Descargar APK:** https://github.com/marceloaliaga102-bot/descarga/releases/latest/download/DescargAV.apk
+- **Código y compilación:** carpeta [`android/`](android/README.md).
+
+Es un WebView nativo ligero (~34 KB) sin frameworks. Requiere Android 7.0 o superior, conexión a internet y permiso para instalar apps de origen desconocido.
+
+## Descargar el proyecto completo
+
+- ZIP del código fuente: https://github.com/marceloaliaga102-bot/descarga/archive/refs/heads/main.zip
 
 ## Estructura
 
